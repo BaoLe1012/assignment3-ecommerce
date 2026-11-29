@@ -277,7 +277,7 @@ public class CustomerOperation {
     }
     //delete all cus
     public void deleteAllCustomers(){
-        File file = new File("users.txt");
+        File file = new File("data/users.txt");
         if(!file.exists()){
             return;
         }
@@ -294,6 +294,14 @@ public class CustomerOperation {
         catch (Exception e){
             e.printStackTrace();
             return;
+        }
+        try (PrintWriter out =new PrintWriter(new FileWriter(file, false))){
+            for(String l : adminLines){
+                out.print(l);
+            }
+        }
+        catch(Exception e){
+            e.printStackTrace();
         }
     }
 }
