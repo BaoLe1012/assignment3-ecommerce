@@ -183,7 +183,7 @@ public class Main {
         int currentPage =1;
         while (true) {
             int totalPages=1;
-            if("Produc".equals(listType)){
+            if("Product".equals(listType)){
                 ProductListResult res= productOp.getProductList(currentPage);
                 totalPages = res.getTotalPages();
                 io.showList(userRole, "Product", res.getProducts(), currentPage, totalPages);
