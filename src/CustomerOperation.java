@@ -33,10 +33,10 @@ public class CustomerOperation {
         }
         //position of @ and . check
         int atIndex = userEmail.indexOf("@");
-        int lastDotIndex = userEmail.lastIndexOf(".");
+        int lastAtIndex = userEmail.lastIndexOf("@");
 
         //check @ not 1st and just 1 @
-        if(atIndex <= 0 || atIndex != lastDotIndex){
+        if(atIndex <= 0 || atIndex != lastAtIndex){
             return false;
         }
 
@@ -70,6 +70,7 @@ public class CustomerOperation {
     //register
     public boolean registerCustomer(String userName, String userPassword, String userEmail, String userMobile){
         UserOperation userOp = UserOperation.getInstance();
+
         //check legit 4 information
 
         if(!userOp.validateUsername(userName) || !userOp.validatePassword(userPassword) || !validateEmail(userEmail) || !validateMobile(userMobile)){
@@ -85,7 +86,7 @@ public class CustomerOperation {
         String userId = userOp.generateUniqueUserId();
         String encryptedPassword = userOp.encryptPassword(userPassword);
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy_HH:mm:ss");
         String registerTime = LocalDateTime.now().format(formatter);
 
         //create new user
@@ -174,6 +175,7 @@ public class CustomerOperation {
             for(String l : lines){
                 out.println(l);
             }
+            return true;
         }
         catch (Exception e) {
             e.printStackTrace();
@@ -274,7 +276,7 @@ public class CustomerOperation {
         return new CustomerListResult(pageList, endIndex, totalPages);
     }
     //delete all cus
-    public void deleteAllCustomer(){
+    public void deleteAllCustomers(){
         File file = new File("users.txt");
         if(!file.exists()){
             return;

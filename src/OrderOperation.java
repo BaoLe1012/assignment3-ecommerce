@@ -145,9 +145,13 @@ public class OrderOperation {
      */
     public OrderListResult getOrderList(String customerId, int pageNumber) {
         List<Order> mine = new ArrayList<>();
-        for (Order o : readAllOrders()) {
-            if (customerId != null && customerId.equals(o.getUserId())) {
-                mine.add(o);
+        if (customerId == null || customerId.isEmpty() || customerId.equalsIgnoreCase("admin")) {
+            mine = readAllOrders();
+        } else {
+            for (Order o : readAllOrders()) {
+                if (customerId.equals(o.getUserId())) {
+                    mine.add(o);
+                }
             }
         }
 

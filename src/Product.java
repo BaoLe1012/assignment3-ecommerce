@@ -45,7 +45,7 @@ public class Product{
     public void setProModel(String proModel){
         this.proModel=proModel;
     }
-    public String getProCategogy(){
+    public String getProCategory(){
         return proCategory;
     }
     public void setProCategory(String proCategory){
@@ -82,10 +82,10 @@ public class Product{
         this.proLikesCount=proLikesCount;
     }
 
-    @Override 
-    public String toString(){
-        return String.format("{\"pro_id\":\"%s\",\"pro_model\":\"%s\",\"pro_category\":\"%s\",\"pro_name\":\"%s\",\"pro_current_price\":\"%.2f\",\"pro_raw-price\":\"%.2f\",\"pro_discount\":\"%.2f\",\"pro_likes_count\":\"%d\"}");
-
-    }
-
+   @Override
+    public String toString() {
+    return String.format(
+        "{\"pro_id\":\"%s\",\"pro_model\":\"%s\",\"pro_category\":\"%s\",\"pro_name\":\"%s\",\"pro_current_price\":%.2f,\"pro_raw_price\":%.2f,\"pro_discount\":%.2f,\"pro_likes_count\":%d}",
+        proId, proModel, proCategory, proName, proCurrentPrice, proRawPrice, proDiscount, proLikesCount);
+}
 }

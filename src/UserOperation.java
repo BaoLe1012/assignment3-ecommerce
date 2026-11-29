@@ -162,8 +162,8 @@ public class UserOperation{
             String[] parts = line.split(",");
 
             //get userName and userPassword from the line ( 1 & 2)
-            String name = parts[1].split(":", 2)[1];
-            String encryptedPwd = parts[2].split(":", 2)[1];
+            String name = parts[1].split(":", 2)[1].trim();
+            String encryptedPwd = parts[2].split(":", 2)[1].trim();
 
             //if name and password match, stept to id, role, role
             if(name.equals(userName) && decryptPassword(encryptedPwd).equals(userPassword)){

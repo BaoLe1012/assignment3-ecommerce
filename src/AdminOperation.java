@@ -4,16 +4,16 @@ import java.io.PrintWriter;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class AdmintOperation {
+public class AdminOperation {
     //same UserOperation
     //static one obj
-    private static AdmintOperation instance;
-    private AdmintOperation(){
+    private static AdminOperation instance;
+    private AdminOperation(){
     }
 
-    public static AdmintOperation getInstance(){
+    public static AdminOperation getInstance(){
         if(instance == null){
-            instance = new AdmintOperation();
+            instance = new AdminOperation();
         }
         return instance;
     }
@@ -42,7 +42,7 @@ public class AdmintOperation {
                 file.getParentFile().mkdirs();// create data if it do not find
             }
             try (PrintWriter out = new PrintWriter(new FileWriter(file, true))){
-                out.print(admin.toString());
+                out.println(admin.toString());
             }
         }
         catch (Exception e){
