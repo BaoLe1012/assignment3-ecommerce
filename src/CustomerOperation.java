@@ -237,7 +237,7 @@ public class CustomerOperation {
         if(file.exists()){
             try(Scanner scanner = new Scanner(file)){
                 while(scanner.hasNextLine()){
-                    String line = scanner.nextLine();
+                    String line = scanner.nextLine().replace("{", "").replace("}", "").replace("\"", "");
                     if(line.isEmpty()){
                         continue;
                     }
@@ -272,8 +272,8 @@ public class CustomerOperation {
         //take 10 part of pageNumber
         int startIndex= (pageNumber - 1)* pageSize;
         int endIndex= Math.min(startIndex + pageSize , totalCustomers);
-        List<Customer> pageList= new ArrayList<>(allCustomers.subList(endIndex, endIndex));
-        return new CustomerListResult(pageList, endIndex, totalPages);
+        List<Customer> pageList= new ArrayList<>(allCustomers.subList(startIndex, endIndex));
+        return new CustomerListResult(pageList, pageNumber, totalPages);
     }
     //delete all cus
     public void deleteAllCustomers(){
@@ -297,7 +297,7 @@ public class CustomerOperation {
         }
         try (PrintWriter out =new PrintWriter(new FileWriter(file, false))){
             for(String l : adminLines){
-                out.print(l);
+                out.println(l);
             }
         }
         catch(Exception e){
