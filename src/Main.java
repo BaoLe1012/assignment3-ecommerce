@@ -77,7 +77,7 @@ public class Main {
             switch (choice) {
                 //show product
                 case "1":
-                    handlePagination("admin", "Produc", null);
+                    handlePagination("admin", "Product", null);
                     break;
                 //add customer
                 case "2":
